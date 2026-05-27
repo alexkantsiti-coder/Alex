@@ -20,7 +20,7 @@
     --gradient-tertiary: linear-gradient(135deg, var(--accent-pink), var(--accent-cyan));
     
     /* Typography */
-    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     
     /* Spacing */
     --section-padding: 100px 0;
