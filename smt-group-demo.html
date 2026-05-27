@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СМТ-ГРУПП | Поставка промышленного оборудования</title>
+    
+    <!-- Подключение Tailwind CSS (для стилей) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Подключение шрифтов (Manrope и Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Иконки (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Настройка конфигурации Tailwind под брендбук -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0A2E5A', // Доверие, технологии
+                        secondary: '#6B7280', // Сталь
+                        accent: '#F97316', // CTA
+                        bgLight: '#F9FAFB',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Manrope', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Базовые стили для плавности */
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Manrope', sans-serif; }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Стили для скроллбара */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-white text-slate-800 flex flex-col min-h-screen">
+
+    <!-- HEADER -->
+    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-sm">
+        <div class="container mx-auto px-4 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Логотип -->
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl">С</div>
+                <div>
+                    <span class="block font-heading font-bold text-xl text-primary leading-none">СМТ-ГРУПП</span>
+                    <span class="text-xs text-secondary font-medium">ПРОМЫШЛЕННЫЕ ПОСТАВКИ</span>
+                </div>
+            </div>
+
+            <!-- Навигация (Desktop) -->
+            <nav class="hidden lg:flex items-center gap-8 font-medium text-sm text-slate-600">
+                <a href="#catalog" class="hover:text-primary transition-colors">Каталог</a>
+                <a href="#solutions" class="hover:text-primary transition-colors">Отраслевые решения</a>
+                <a href="#about" class="hover:text-primary transition-colors">О компании</a>
+                <a href="#contacts" class="hover:text-primary transition-colors">Контакты</a>
+            </nav>
+
+            <!-- Правая часть хедера -->
+            <div class="hidden lg:flex items-center gap-4">
+                <div class="flex items-center gap-2 text-sm font-medium text-slate-600 border-r border-slate-300 pr-4">
+                    <span class="cursor-pointer hover:text-primary">RU</span>
+                    <span class="text-slate-300">|</span>
+                    <span class="cursor-pointer hover:text-primary">KZ</span>
+                    <span class="text-slate-300">|</span>
+                    <span class="cursor-pointer hover:text-primary">EN</span>
+                </div>
+                <a href="#tender" class="bg-primary hover:bg-blue-900 text-white px-5 py-2.5 rounded-md font-medium transition-all text-sm">
+                    Участвовать в тендере
+                </a>
+            </div>
+
+            <!-- Мобильная кнопка -->
+            <button class="lg:hidden text-slate-600" onclick="toggleMobileMenu()">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- Мобильное меню -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 absolute w-full left-0 top-20 shadow-lg p-4 flex flex-col gap-4">
+            <a href="#catalog" class="block py-2 text-slate-700 font-medium">Каталог</a>
+            <a href="#solutions" class="block py-2 text-slate-700 font-medium">Отраслевые решения</a>
+            <a href="#about" class="block py-2 text-slate-700 font-medium">О компании</a>
+            <a href="#contacts" class="block py-2 text-slate-700 font-medium">Контакты</a>
+            <hr class="border-slate-100">
+            <div class="flex gap-4 text-sm font-medium text-slate-600 pb-2">
+                <span>RU</span> | <span>KZ</span> | <span>EN</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="pt-32 pb-20 lg:pt-48 lg:pb-32 bg-gradient-to-br from-slate-50 to-slate-100 relative overflow-hidden">
+        <!-- Декоративный элемент фона -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-[url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=2070')] bg-cover bg-center opacity-5 mask-image-linear-gradient"></div>
+        
+        <div class="container mx-auto px-4 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 bg-blue-50 text-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide mb-6 border border-blue-100">
+                    <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                    Официальный дистрибьютор
+                </div>
+                <h1 class="text-4xl lg:text-6xl font-heading font-bold text-primary leading-tight mb-6">
+                    Поставка промышленного оборудования для нефтегаза и промышленности РФ/ЕАЭС
+                </h1>
+                <p class="text-lg text-slate-600 mb-8 max-w-2xl leading-relaxed">
+                    Обеспечиваем бесперебойные поставки насосов, компрессоров и запорной арматуры. 
+                    Полное таможенное оформление, логистика до объекта, гарантия завода-производителя.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#catalog" class="bg-accent hover:bg-orange-600 text-white px-8 py-4 rounded-md font-bold text-center transition-all shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2">
+                        Каталог оборудования
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <button onclick="openModal()" class="bg-white hover:bg-slate-50 text-primary border border-slate-200 px-8 py-4 rounded-md font-bold text-center transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                        Запросить КП
+                    </button>
+                </div>
+                
+                <div class="mt-12 flex items-center gap-8 text-sm text-slate-500 font-medium">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-green-600"></i>
+                        Доставка по РФ и ЕАЭС
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-green-600"></i>
+                        Работа с НДС
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-green-600"></i>
+                        Сертификаты ГОСТ / ТР ТС
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЧТО МЫ ПОСТАВЛЯЕМ (КАТЕГОРИИ) -->
+    <section id="catalog" class="py-20 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-heading font-bold text-primary mb-4">Каталог поставок</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Поставляем оборудование ведущих мировых и российских заводов. В наличии на складе или под заказ от 4 недель.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Карточка 1 -->
+                <div class="group border border-slate-200 rounded-xl p-6 card-hover transition-all cursor-pointer bg-white">
+                    <div class="w-14 h-14 bg-blue-50 rounded-lg flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i data-lucide="waves" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Насосное оборудование</h3>
+                    <p class="text-slate-500 text-sm mb-4">Центробежные, поршневые, вакуумные насосы для нефти и химии.</p>
+                    <ul class="text-sm text-slate-600 space-y-2 mb-6">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-300 rounded-full"></span>Давление до 100 МПа</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-300 rounded-full"></span>Температура до +400°C</li>
+                    </ul>
+                    <a href="#" class="text-accent font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Смотреть позиции <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Карточка 2 -->
+                <div class="group border border-slate-200 rounded-xl p-6 card-hover transition-all cursor-pointer bg-white">
+                    <div class="w-14 h-14 bg-blue-50 rounded-lg flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i data-lucide="wind" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Компрессоры и газовое</h3>
+                    <p class="text-slate-500 text-sm mb-4">Винтовые, поршневые компрессоры и системы подготовки газа.</p>
+                    <ul class="text-sm text-slate-600 space-y-2 mb-6">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-300 rounded-full"></span>Производительность до 100 м³/мин</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-300 rounded-full"></span>Взрывозащита Ex</li>
+                    </ul>
+                    <a href="#" class="text-accent font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Смотреть позиции <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Карточка 3 -->
+                <div class="group border border-slate-200 rounded-xl p-6 card-hover transition-all cursor-pointer bg-white">
+                    <div class="w-14 h-14 bg-blue-50 rounded-lg flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i data-lucide="shield-check" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Запорная арматура</h3>
+                    <p class="text-slate-500 text-sm mb-4">Задвижки, клапаны, краны для трубопроводов высокого давления.</p>
+                    <ul class="text-sm text-slate-600 space-y-2 mb-6">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-300 rounded-full"></span>Сталь, чугун, сплавы</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-300 rounded-full"></span>DN 15 – DN 1400</li>
+                    </ul>
+                    <a href="#" class="text-accent font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Смотреть позиции <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Карточка 4 -->
+                <div class="group border border-slate-200 rounded-xl p-6 card-hover transition-all cursor-pointer bg-white">
+                    <div class="w-14 h-14 bg-blue-50 rounded-lg flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i data-lucide="activity" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">УЗК и КИПиА</h3>
+                    <p class="text-slate-500 text-sm mb-4">Устройства запорно-контрольные, датчики, расходомеры.</p>
+                    <ul class="text-sm text-slate-600 space-y-2 mb-6">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-300 rounded-full"></span>Высокая точность</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-300 rounded-full"></span>Сертификаты СИ</li>
+                    </ul>
+                    <a href="#" class="text-accent font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Смотреть позиции <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Карточка 5 -->
+                <div class="group border border-slate-200 rounded-xl p-6 card-hover transition-all cursor-pointer bg-white">
+                    <div class="w-14 h-14 bg-blue-50 rounded-lg flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i data-lucide="snowflake" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Криогенное оборудование</h3>
+                    <p class="text-slate-500 text-sm mb-4">Резервуары, испарители, газификаторы для сжиженных газов.</p>
+                    <ul class="text-sm text-slate-600 space-y-2 mb-6">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-300 rounded-full"></span>Работа до -196°C</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-300 rounded-full"></span>Вакуумная изоляция</li>
+                    </ul>
+                    <a href="#" class="text-accent font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Смотреть позиции <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Карточка 6 -->
+                <div class="group border border-slate-200 rounded-xl p-6 card-hover transition-all cursor-pointer bg-white">
+                    <div class="w-14 h-14 bg-blue-50 rounded-lg flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i data-lucide="thermometer" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Теплообменное</h3>
+                    <p class="text-slate-500 text-sm mb-4">Пластинчатые и кожухотрубные теплообменники.</p>
+                    <ul class="text-sm text-slate-600 space-y-2 mb-6">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-300 rounded-full"></span>Высокий КПД</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-slate-300 rounded-full"></span>Подбор по опросному листу</li>
+                    </ul>
+                    <a href="#" class="text-accent font-bold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Смотреть позиции <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <button class="text-primary font-bold border-b-2 border-accent pb-1 hover:text-accent transition-colors">
+                    Скачать полный каталог (PDF, 15 МБ)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРЕИМУЩЕСТВА (ПОЧЕМУ МЫ) -->
+    <section class="py-20 bg-primary text-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl lg:text-4xl font-heading font-bold mb-6">Надежный партнер для крупных закупок</h2>
+                    <p class="text-blue-100 text-lg mb-8 leading-relaxed">
+                        Мы не производим оборудование — мы профессионально поставляем его. 
+                        Наша специализация позволяет держать лучшие цены и обеспечивать логистику любой сложности.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                                <i data-lucide="truck" class="w-6 h-6 text-accent"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Собственная логистика</h4>
+                                <p class="text-blue-200 text-sm">Доставка автотранспортом, ж/д и авиа. Таможенное оформление «под ключ».</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                                <i data-lucide="file-check" class="w-6 h-6 text-accent"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Полный пакет документов</h4>
+                                <p class="text-blue-200 text-sm">Сертификаты соответствия, паспорта качества, руководства по эксплуатации на русском языке.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                                <i data-lucide="clock" class="w-6 h-6 text-accent"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Скорость реакции</h4>
+                                <p class="text-blue-200 text-sm">Коммерческое предложение в течение 24 часов после получения заявки.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1580982327559-c1202864eb05?auto=format&fit=crop&q=80&w=1000" alt="Склад оборудования" class="rounded-lg shadow-2xl border border-white/10">
+                    <div class="absolute -bottom-6 -left-6 bg-white text-primary p-6 rounded-lg shadow-xl max-w-xs hidden md:block">
+                        <div class="text-3xl font-bold text-accent mb-1">500+</div>
+                        <div class="text-sm font-medium text-slate-600">Успешных поставок в 2023 году</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ТЕНДЕРНЫЙ БЛОК -->
+    <section id="tender" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+                <div class="grid grid-cols-1 lg:grid-cols-2">
+                    <div class="p-8 lg:p-12">
+                        <div class="inline-block bg-orange-100 text-accent px-3 py-1 rounded-full text-xs font-bold uppercase mb-4">
+                            Для отделов закупок
+                        </div>
+                        <h2 class="text-3xl font-heading font-bold text-primary mb-4">Пригласите нас в вашу закупку</h2>
+                        <p class="text-slate-600 mb-8">
+                            Работаем по 44-ФЗ и 223-ФЗ. Готовы предоставить обеспечение заявки и исполнение контракта. 
+                            Заполните форму, и тендерный специалист свяжется с вами.
+                        </p>
+                        
+                        <form onsubmit="event.preventDefault(); alert('Заявка принята! Менеджер свяжется в течение 2 часов.');" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Номер закупки (из реестра)</label>
+                                <input type="text" placeholder="№ 03732000..." class="w-full px-4 py-3 rounded-md border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Email для связи</label>
+                                <input type="email" placeholder="zakupki@company.ru" class="w-full px-4 py-3 rounded-md border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Телефон</label>
+                                <input type="tel" placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3 rounded-md border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all">
+                            </div>
+                            <button type="submit" class="w-full bg-primary hover:bg-blue-900 text-white font-bold py-4 rounded-md transition-all mt-2">
+                                Отправить заявку на участие
+                            </button>
+                            <p class="text-xs text-slate-400 text-center mt-4">
+                                Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных
+                            </p>
+                        </form>
+                    </div>
+                    <div class="bg-slate-900 relative hidden lg:block">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=1000" class="absolute inset-0 w-full h-full object-cover opacity-40" alt="Office">
+                        <div class="absolute inset-0 p-12 flex flex-col justify-end">
+                            <h3 class="text-white text-2xl font-bold mb-4">Нужен подбор по опросному листу?</h3>
+                            <p class="text-slate-300 mb-6">Загрузите техническое задание, и наши инженеры подберут полные аналоги за 4 часа.</p>
+                            <button class="bg-accent hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-md w-fit transition-all flex items-center gap-2">
+                                <i data-lucide="upload" class="w-5 h-5"></i>
+                                Загрузить файл
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contacts" class="bg-slate-900 text-slate-300 pt-16 pb-8 border-t border-slate-800">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-white font-bold">С</div>
+                        <span class="font-heading font-bold text-white text-lg">СМТ-ГРУПП</span>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-6">
+                        Профессиональный поставщик промышленного оборудования для нефтегазовой, химической и металлургической отраслей.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-accent hover:text-white transition-all"><i data-lucide="message-square" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-accent hover:text-white transition-all"><i data-lucide="send" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-accent hover:text-white transition-all"><i data-lucide="phone" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6">Каталог</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-accent transition-colors">Насосное оборудование</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Компрессоры</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Запорная арматура</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">КИПиА</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Все категории</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6">Компания</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-accent transition-colors">О нас</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Документы и сертификаты</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Реализованные поставки</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Реквизиты</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6">Контакты</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-accent shrink-0"></i>
+                            <span>г. Москва, Пресненская наб., 12<br>Башня Федерация, оф. 45</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-accent shrink-0"></i>
+                            <a href="tel:+74950000000" class="hover:text-white transition-colors">+7 (495) 000-00-00</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-accent shrink-0"></i>
+                            <a href="mailto:info@smt-group.ru" class="hover:text-white transition-colors">info@smt-group.ru</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <div>&copy; 2024 ООО «СМТ-ГРУПП». Все права защищены.</div>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-slate-300">Политика конфиденциальности</a>
+                    <a href="#" class="hover:text-slate-300">Карта сайта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО (ЗАПРОС КП) -->
+    <div id="modal-overlay" class="fixed inset-0 bg-black/60 z-[60] hidden backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal(event)">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg overflow-hidden transform transition-all scale-100">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                <h3 class="font-heading font-bold text-xl text-primary">Запрос коммерческого предложения</h3>
+                <button onclick="closeModalDirect()" class="text-slate-400 hover:text-slate-600 transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <form onsubmit="event.preventDefault(); alert('Ваш запрос отправлен! Менеджер подготовит КП.'); closeModalDirect();" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Наименование оборудования / Артикул</label>
+                        <textarea rows="3" class="w-full px-4 py-3 rounded-md border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Например: Насос центробежный типа ЦНС..."></textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Количество</label>
+                            <input type="number" class="w-full px-4 py-3 rounded-md border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="шт.">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Срок поставки</label>
+                            <select class="w-full px-4 py-3 rounded-md border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all bg-white">
+                                <option>Как можно скорее</option>
+                                <option>До конца месяца</option>
+                                <option>Плановая поставка</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Контактное лицо</label>
+                        <input type="text" class="w-full px-4 py-3 rounded-md border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Иван Иванов">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Телефон или Email *</label>
+                        <input type="text" required class="w-full px-4 py-3 rounded-md border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="+7 ... или email@...">
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-accent hover:bg-orange-600 text-white font-bold py-4 rounded-md transition-all shadow-lg shadow-orange-500/20 mt-2">
+                        Отправить запрос
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- СКРИПТЫ -->
+    <script>
+        // Инициализация иконок
+        lucide.createIcons();
+
+        // Мобильное меню
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Модальное окно
+        function openModal() {
+            const modal = document.getElementById('modal-overlay');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Блокировка скролла
+        }
+
+        function closeModalDirect() {
+            const modal = document.getElementById('modal-overlay');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeModal(event) {
+            if (event.target === event.currentTarget) {
+                closeModalDirect();
+            }
+        }
+
+        // Плавный скролл для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerOffset = 80;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+                    
+                    // Закрыть мобильное меню если открыто
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
